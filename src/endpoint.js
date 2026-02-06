@@ -1,6 +1,5 @@
-export default async function testEndpoint(content = `{ "approvals": []}`) {
+export default async function useEndpoint(content = `{ "approvals": []}`) {
   try {
-    console.log('Testing endpoint with download...');
     
     const testData = {
       fileName: 'test-file',
@@ -8,7 +7,6 @@ export default async function testEndpoint(content = `{ "approvals": []}`) {
       type: 'json'
     };
     
-    console.log('Sending:', testData);
     
     const response = await fetch('/api/create-file', {
       method: 'POST',
@@ -19,7 +17,6 @@ export default async function testEndpoint(content = `{ "approvals": []}`) {
     });
     
     const result = await response.json();
-    console.log('Response:', result);
     
     if (result.file?.dataUrl) {
       const link = document.createElement('a');
@@ -28,12 +25,10 @@ export default async function testEndpoint(content = `{ "approvals": []}`) {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      console.log('Download triggered!');
     }
     
     const filesResponse = await fetch('/api/files');
     const files = await filesResponse.json();
-    console.log('All files:', files);
     
     
   } catch (error) {
