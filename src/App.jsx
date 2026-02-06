@@ -95,7 +95,6 @@ function App() {
               testEndpoint(str)
             }
           })
-
         });
       });
     }
